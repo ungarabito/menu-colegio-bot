@@ -1,13 +1,13 @@
 import json
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import requests
 
 token = os.environ["TELEGRAM_TOKEN"]
 chat_id = os.environ["TELEGRAM_CHAT_ID"]
 
-dia = str(datetime.now().day)
+dia = str((datetime.now() + timedelta(days=1)).day)
 
 with open("menu.json", encoding="utf-8") as f:
     menus = json.load(f)
